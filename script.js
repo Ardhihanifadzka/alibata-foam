@@ -13,7 +13,13 @@ document.addEventListener('alpine:init', () => {
             sumatra: { x: 15.6, y: 41.2, label: 'Sumatra', labelClass: '-translate-x-full -translate-y-1/2 pr-2.5', badge: 'Luar Pulau', eta: 'Berbagai wilayah di Sumatra', title: 'Sumatra', desc: 'Jalur pengiriman antarpulau ke berbagai kota di Pulau Sumatra.', products: 'Classic Bed & Flip Bed' },
             kalimantan: { x: 43.5, y: 42.0, label: 'Kalimantan', labelClass: '-translate-x-1/2 -translate-y-full -mt-2', badge: 'Luar Pulau', eta: 'Berbagai wilayah di Kalimantan', title: 'Kalimantan', desc: 'Pengiriman ke wilayah Kalimantan menggunakan rute kargo yang disesuaikan dengan tujuan.', products: 'Family Bed & Classic Bed' }
         },
-        get active() { return this.regions[this.selectedKey] || this.regions.bogor; }
+        get active() { return this.regions[this.selectedKey] || this.regions.bogor;
+        },
+        
+        selectRegion(key) {
+            if (this.regions[key]) this.selectedKey = key;
+        }
+        
     }));
 
     // 2. Logika untuk Section 5: Bedah Isi Kasur
