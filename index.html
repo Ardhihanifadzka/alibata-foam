@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alibata Foam — Kasur Busa Berkualitas & Ramah Lingkungan</title>
+    <!-- Tailwind CSS v4 -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- File script.js -->
+    <Script defer src="../Web Alibata/script.js"></Script>
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <Script defer src="../Web Alibata/script.js"></Script>
+    <!-- Google Fonts: Marcellus, Poppins, Lato -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Marcellus&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style type="text/tailwindcss">
+      @theme {
+        --font-serif: "Marcellus", serif;
+        --font-sans: "Poppins", sans-serif;
+        --font-lato: "Lato", sans-serif;
+      }
+    </style>
+</head>
+<body class="bg-white text-slate-600 font-sans antialiased overflow-x-hidden" x-data="{ openMenu: false }">
+
+<!-- NAVIGASI -->
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-slate-100 shadow-xs">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 h-24 flex items-center justify-between">
+        <!-- Logo -->
+        <a href="#beranda" class="flex items-center gap-2 font-bold text-2xl lg:text-3xl">
+            <span class="text-blue-950 font-serif tracking-wide">ALIBATA</span><span class="text-green-500 font-serif tracking-wide">FOAM</span>
+        </a>
+
+        <!-- Menu Desktop -->
+        <nav class="hidden lg:flex items-center gap-8 text-xs font-semibold text-indigo-950 uppercase tracking-widest">
+            <a href="#tentang" class="hover:text-lime-600 transition">Tentang</a>
+            <a href="#sebaran" class="hover:text-lime-600 transition">Sebaran</a>
+            <a href="#lihat" class="hover:text-lime-600 transition">Keunggulan</a>
+            <a href="#bedah-kasur" class="hover:text-lime-600 transition">Bedah Kasur</a>
+            <a href="#testimoni" class="hover:text-lime-600 transition">Testimoni</a>
+        </nav>
+
+        <!-- Action Button -->
+        <div class="flex items-center gap-5">
+            <a href="#contact" class="hidden sm:inline-block px-6 py-3 border border-lime-600 text-black text-xs font-bold font-lato uppercase tracking-wider rounded-sm hover:bg-lime-600 hover:text-white transition">
+                Contact
+            </a>
+            <button @click="openMenu = !openMenu" type="button" aria-label="Toggle Menu" class="p-2 lg:hidden rounded hover:bg-gray-100 text-blue-950">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="w-6 h-6">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div x-show="openMenu" x-cloak class="lg:hidden bg-white px-6 pb-6 pt-2 border-b border-gray-100 space-y-3 text-sm font-medium">
+        <a @click="openMenu = false" href="#tentang" class="block py-2 text-indigo-950 hover:text-lime-600">Tentang</a>
+        <a @click="openMenu = false" href="#sebaran" class="block py-2 text-indigo-950 hover:text-lime-600">Sebaran</a>
+        <a @click="openMenu = false" href="#lihat" class="block py-2 text-indigo-950 hover:text-lime-600">Keunggulan</a>
+        <a @click="openMenu = false" href="#bedah-kasur" class="block py-2 text-indigo-950 hover:text-lime-600">Bedah Kasur</a>
+        <a @click="openMenu = false" href="#testimoni" class="block py-2 text-indigo-950 hover:text-lime-600">Testimoni</a>
+        <a @click="openMenu = false" href="#contact" class="block py-3 bg-lime-600 text-white text-center font-bold uppercase rounded-sm">Contact</a>
+    </div>
+</header>
+
+<!-- SECTION 1: BERANDA (HERO) -->
+<section id="beranda" class="relative bg-blue-950 rounded-bl-[100px] lg:rounded-bl-[200px] overflow-hidden text-white">
+    <div class="grid grid-cols-1 lg:grid-cols-12 items-center min-h-[650px] lg:min-h-[750px]">                                
+      <!-- Hero Image Left -->                                                                                                
+      <div class="lg:col-span-7 h-[400px] lg:h-[750px]">                                                                      
+        <img                                                                                                                  
+          src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=80"                 
+          alt="Comfortable Bed"                                                                                               
+          class="w-full h-full object-cover rounded-tr-[100px] lg:rounded-tr-[200px] rounded-bl-[100px] lg:rounded-bl-[200px]"
+        />                                                                                                                    
+      </div>                                                                                                                  
+        <!-- Hero Content Right -->
+        <div class="lg:col-span-5 px-8 py-16 lg:px-14 flex flex-col justify-center">
+            <div class="flex items-center gap-4 mb-6">
+                <span class="w-10 h-0.5 bg-lime-400"></span>
+                <span class="text-lime-300 text-xs sm:text-sm font-bold uppercase tracking-[6px]">Kasur Ramah Lingkungan</span>
+            </div>
+            <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl uppercase leading-snug tracking-[3px] mb-6 text-white font-normal">
+                TIDUR NYAMAN DENGAN <span class="font-bold">ALIBATA FOAM</span>
+            </h1>
+            <p class="text-indigo-100 text-base leading-relaxed mb-10 font-sans">
+                Kasur busa berkualitas yang dirancang untuk menopang tubuh secara empuk dan seimbang tanpa gangguan bunyi maupun getaran per. Dibuat dengan bahan ramah lingkungan untuk istirahat harian keluarga Anda.
+            </p>
+            <div class="flex flex-wrap gap-4">
+                <a href="#pilihan-kasur" class="bg-lime-600 hover:bg-lime-700 text-white text-xs sm:text-sm font-bold uppercase tracking-wider px-8 py-4 rounded-sm transition shadow-md">
+                    Lihat Kasur
+                </a>
+                <a href="#cekHarga" class="border border-lime-400 text-lime-300 hover:bg-lime-600 hover:text-white text-xs sm:text-sm font-bold uppercase tracking-wider px-8 py-4 rounded-sm transition">
+                    Cek Harga
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 2: TENTANG / SEJARAH ALIBATA -->
+<section id="tentang" class="py-24 max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <!-- Left Arch Image & Decorations -->                                                                                             
+        <div class="relative flex justify-center">                                                                                         
+          <!-- Decorative Rings & Circles -->                                                                                              
+          <div class="w-64 h-64 sm:w-80 sm:h-80 rounded-full border-8 border-indigo-200/50 absolute -right-4 top-8 -z-10"></div>           
+          <div class="w-28 h-28 rounded-full bg-indigo-200/50 absolute left-2 bottom-8 -z-10"></div>                                       
+                                                                                                                                           
+          <!-- Main Arch Image -->                                                                                                         
+          <div class="w-full max-w-md h-[480px] sm:h-[560px] rounded-t-[250px] overflow-hidden shadow-lg bg-zinc-200">                     
+            <img                                                                                                                           
+              src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80"                           
+              alt="Kid Bedroom"                                                                                                            
+              class="w-full h-full object-cover"                                                                                           
+            />                                                                                                                             
+          </div>                                                                                                                           
+          <!-- Overlapping Small Image -->                                                                                                 
+          <img                                                                                                                             
+            src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=500&q=80"                             
+            alt="Sleep Comfort"                                                                                                            
+            class="w-48 sm:w-64 h-36 sm:h-44 object-cover rounded-lg shadow-xl absolute -bottom-6 right-0 sm:right-4 border-4 border-white"
+          />
+        </div>
+        <!-- Right Content -->
+        <div class="space-y-6">
+            <div class="w-10 h-0.5 bg-lime-600"></div>
+            <span class="text-indigo-900 text-sm font-bold uppercase tracking-[6px] block">Sejarah Singkat</span>
+            <h2 class="font-serif text-4xl sm:text-5xl text-indigo-950 leading-tight">
+                Berdiri Sejak 2022 di Parung, Bogor
+            </h2>
+            <p class="text-slate-600 text-base leading-7">
+                Alibata Foam berdiri sejak tahun 2022 di <strong>Parung, Kabupaten Bogor, Jawa Barat, Indonesia</strong>, didirikan oleh <em>Muhamad Ali Ardhi</em> dengan visi menghadirkan kasur busa yang nyaman, tahan lama, dan terjangkau.
+            </p>
+            <p class="text-slate-600 text-base leading-7">
+                Mengutamakan ketelitian pemotongan busa berlapis serta pemanfaatan material ramah lingkungan untuk kebutuhan rumah tangga, kost, hingga penginapan.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 3: SEBARAN PENJUALAN (PETA) -->
+<section id="sebaran" x-data="sebaranApp()"
+    class="py-24 bg-indigo-200/20">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+        <div class="mb-12 text-center">
+            <div class="w-10 h-0.5 bg-lime-600 mx-auto mb-4"></div>
+            <span class="text-indigo-900 text-sm font-bold uppercase tracking-[7px] block mb-2">Sebaran Penjualan</span>
+            <h2 class="font-serif text-4xl sm:text-5xl text-indigo-950">Berpusat di Bogor, Menjangkau Nusantara</h2>
+            <p class="text-slate-600 text-base mt-2">Sentuh atau klik titik tujuan pada peta untuk melihat informasi wilayah sebaran.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white p-6 lg:p-10 rounded-3xl shadow-sm border border-indigo-100">
+            <!-- Peta -->
+            <div class="lg:col-span-7">
+                <div class="relative w-full aspect-[16/9] rounded-2xl overflow-hidden border border-slate-200 bg-[#f8fafc] select-none shadow-inner">
+                    <img src="./img/peta sebaran.jpg" alt="Peta Sebaran" class="w-full h-full object-fill pointer-events-none">
+                    <svg viewBox="0 0 1000 562.5" class="absolute inset-0 w-full h-full pointer-events-none">
+                        <path d="M 276 411.75 Q 271 402 270 392.625" fill="none" stroke="#65a30d" stroke-width="2.5" stroke-dasharray="6 5" />
+                        <path d="M 276 411.75 Q 297 415 318 415.125" fill="none" stroke="#65a30d" stroke-width="2.5" stroke-dasharray="6 5" />
+                        <path d="M 276 411.75 Q 329 422 382 420.75" fill="none" stroke="#65a30d" stroke-width="2.5" stroke-dasharray="6 5" />
+                        <path d="M 276 411.75 Q 364 432 452 428.625" fill="none" stroke="#65a30d" stroke-width="2.5" stroke-dasharray="6 5" />
+                        <path d="M 276 411.75 Q 397 444 518 439.875" fill="none" stroke="#65a30d" stroke-width="2.5" stroke-dasharray="6 5" />
+                        <path d="M 276 411.75 Q 248 365 230 323.4375" fill="none" stroke="#65a30d" stroke-width="2.5" stroke-dasharray="6 5" />
+                        <path d="M 276 411.75 Q 205 315 156 231.75" fill="none" stroke="#65a30d" stroke-width="2.5" stroke-dasharray="6 5" />
+                        <path d="M 276 411.75 Q 350 315 435 236.25" fill="none" stroke="#65a30d" stroke-width="2.5" stroke-dasharray="6 5" />
+                    </svg>
+                    <template x-for="(item, key) in regions" :key="key">
+                        <div :style="`left: ${item.x}%; top: ${item.y}%;`" class="absolute -translate-x-1/2 -translate-y-1/2 z-10">
+                            <button type="button" @click="selectedKey = key" :class="selectedKey === key ? 'w-4 h-4 bg-lime-600 ring-4 ring-lime-300 scale-110' : 'w-3.5 h-3.5 bg-blue-950 ring-2 ring-white'" class="block rounded-full shadow transition cursor-pointer"></button>
+                            <button type="button" @click="selectedKey = key" :class="[item.labelClass, selectedKey === key ? 'bg-blue-950 text-white font-bold' : 'bg-white/95 text-gray-800 font-semibold']" class="absolute left-1/2 top-1/2 px-2 py-0.5 rounded text-[10px] whitespace-nowrap shadow-sm border border-slate-200 transition cursor-pointer" x-text="item.label"></button>
+                        </div>
+                    </template>
+                </div>
+            </div>
+
+            <!-- Detail Wilayah -->
+            <div class="lg:col-span-5 space-y-6">
+                <div class="p-6 rounded-2xl bg-blue-950 text-white space-y-3 shadow-lg">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-lime-600 text-white" x-text="active.badge"></span>
+                        <span class="text-xs text-indigo-200 font-medium" x-text="active.eta"></span>
+                    </div>
+                    <h3 class="text-2xl font-serif" x-text="active.title"></h3>
+                    <p class="text-sm text-indigo-100 leading-relaxed" x-text="active.desc"></p>
+                    <p class="text-xs font-semibold text-lime-300 pt-2 border-t border-blue-900">
+                        Produk: <span x-text="active.products" class="text-white"></span>
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap gap-2">
+                    <template x-for="(item, key) in regions" :key="key">
+                        <button type="button" @click="selectedKey = key" :class="selectedKey === key ? 'bg-lime-600 text-white border-lime-600' : 'bg-slate-100 text-indigo-950 border-slate-200 hover:bg-slate-200'" class="px-3 py-1.5 text-xs font-semibold rounded-lg border transition cursor-pointer" x-text="item.label"></button>
+                    </template>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 4: KEUNGGULAN (LIHAT) -->
+<section id="lihat" class="py-20 bg-slate-50 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Judul di Tengah Atas -->
+    <div class="text-center mb-16">
+      <div class="w-10 h-0.5 bg-lime-600 mx-auto mb-4"></div>
+      <span class="text-blue-900 text-sm font-bold uppercase tracking-[7px] block mb-2">KEUNGGULAN KAMI</span>
+      <h2 class="text-3xl sm:text-4xl font-normal font-['Marcellus'] text-blue-950">Mengapa Memilih Kasur Alibata?</h2>
+    </div>
+
+    <!-- Konten Dua Kolom -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      
+      <!-- Kolom Kiri: Teks Poin Keunggulan -->
+      <div class="lg:col-span-7 flex flex-col justify-start items-start gap-6">
+        
+        <!-- Poin 1 -->
+        <div class="w-full bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all flex items-start gap-5">
+          <div class="w-10 h-10 rounded-full bg-lime-600 text-white flex items-center justify-center shrink-0 mt-1 shadow-sm font-bold">
+            ✓
+          </div>
+          <div>
+            <h3 class="text-blue-950 text-xl font-normal font-['Marcellus'] mb-2">Ramah Lingkungan & Bahan Daur Ulang</h3>
+            <p class="text-slate-600 text-sm font-normal font-['Poppins'] leading-relaxed">Kasur yang ramah lingkungan dengan memanfaatkan bahan daur ulang berkualitas untuk pilihan tidur yang lebih bijak dan berkelanjutan.</p>
+          </div>
+        </div>
+
+        <!-- Poin 2 -->
+        <div class="w-full bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all flex items-start gap-5">
+          <div class="w-10 h-10 rounded-full bg-lime-600 text-white flex items-center justify-center shrink-0 mt-1 shadow-sm font-bold">
+            ✓
+          </div>
+          <div>
+            <h3 class="text-blue-950 text-xl font-normal font-['Marcellus'] mb-2">100% Busa Tanpa Per</h3>
+            <p class="text-slate-600 text-sm font-normal font-['Poppins'] leading-relaxed">Menggunakan 100% busa murni sehingga tidur Anda lebih nyaman dan tenang karena tidak terganggu oleh bunyi maupun pantulan per kasur.</p>
+          </div>
+        </div>
+
+        <!-- Poin 3 -->
+        <div class="w-full bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all flex items-start gap-5">
+          <div class="w-10 h-10 rounded-full bg-lime-600 text-white flex items-center justify-center shrink-0 mt-1 shadow-sm font-bold">
+            ✓
+          </div>
+          <div>
+            <h3 class="text-blue-950 text-xl font-normal font-['Marcellus'] mb-2">Garansi 100 Hari Setelah Pembelian</h3>
+            <p class="text-slate-600 text-sm font-normal font-['Poppins'] leading-relaxed">Memberikan garansi selama 100 hari setelah pembelian agar Anda lebih tenang tanpa perlu risau akan kualitas dan ketahanan kasur.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Kolom Kanan: Gambar Utama dengan Bingkai Lengkung & Penyesuaian Lingkaran Kecil -->
+      <div class="lg:col-span-5 relative flex justify-center items-center py-6">
+        
+        <!-- Lingkaran Dekoratif di Bawah Kanan (Disesuaikan posisinya) -->
+        <div class="absolute -bottom-4 right-8 w-28 h-28 rounded-full border-4 border-indigo-200/50 pointer-events-none z-0"></div>
+        <div class="absolute bottom-0 right-1 w-6 h-6 rounded-full bg-indigo-200/40 pointer-events-none z-0"></div>
+
+        <!-- Container Gambar Utama dengan Sudut Asimetris (Lengkung Kiri-Atas & Kanan-Bawah) -->
+        <div class="relative w-full max-w-[440px] h-[400px] rounded-tl-[100px] rounded-br-[100px] overflow-hidden shadow-xl z-10 bg-slate-200 border-4 border-white">
+          <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&q=80&w=800" alt="Kasur Alibata Foam" class="w-full h-full object-cover">
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: BEDAH ISI KASUR -->
+<section id="bedah-kasur" x-data="bedahKasurApp()"
+class="py-24 max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="mb-12 text-center">
+        <div class="w-10 h-0.5 bg-lime-600 mx-auto mb-4"></div>
+        <span class="text-indigo-900 text-sm font-bold uppercase tracking-[7px] block mb-2">Bedah Isi Kasur</span>
+        <h2 class="font-serif text-4xl sm:text-5xl text-indigo-950">Sentuh Titik pada Gambar untuk Detail Lapisan</h2>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <!-- Gambar Potongan Kasur -->
+        <div class="lg:col-span-7 bg-white p-6 rounded-3xl shadow-sm border border-slate-200 flex items-center justify-center">
+            <div @mousedown="pressedTop = true" @mouseup="pressedTop = false" @mouseleave="pressedTop = false" @touchstart.passive="pressedTop = true" @touchend="pressedTop = false" :class="pressedTop ? 'translate-y-1 scale-[0.99]' : 'translate-y-0 scale-100'" class="relative w-full aspect-[16/9] rounded-2xl overflow-hidden bg-slate-200 select-none transition-transform duration-200">
+                <img src="../img/Kasur bedah.jpg" alt="Kasur Bedah" class="w-full h-full object-cover pointer-events-none">
+                
+                <button type="button" @click.stop="activePoint = 'quilting_kiri'" style="left: 33%; top: 24%;" :class="activePoint === 'quilting_kiri' ? 'bg-lime-600 scale-125 ring-4 ring-lime-300' : 'bg-blue-950 hover:scale-110 ring-2 ring-white'" class="absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full text-white text-[11px] font-bold flex items-center justify-center shadow transition cursor-pointer">1</button>
+                <button type="button" @click.stop="activePoint = 'dagingan_empuk'" style="left: 44%; top: 37%;" :class="activePoint === 'dagingan_empuk' ? 'bg-lime-600 scale-125 ring-4 ring-lime-300' : 'bg-blue-950 hover:scale-110 ring-2 ring-white'" class="absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full text-white text-[11px] font-bold flex items-center justify-center shadow transition cursor-pointer">2</button>
+                <button type="button" @click.stop="activePoint = 'kulitan_atas'" style="left: 63%; top: 41%;" :class="activePoint === 'kulitan_atas' ? 'bg-lime-600 scale-125 ring-4 ring-lime-300' : 'bg-blue-950 hover:scale-110 ring-2 ring-white'" class="absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full text-white text-[11px] font-bold flex items-center justify-center shadow transition cursor-pointer">3</button>
+                <button type="button" @click.stop="activePoint = 'rebonded'" style="left: 50%; top: 58%;" :class="activePoint === 'rebonded' ? 'bg-lime-600 scale-125 ring-4 ring-lime-300' : 'bg-blue-950 hover:scale-110 ring-2 ring-white'" class="absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full text-white text-[11px] font-bold flex items-center justify-center shadow transition cursor-pointer">4</button>
+                <button type="button" @click.stop="activePoint = 'tulangan_kiri'" style="left: 33.5%; top: 59%;" :class="activePoint === 'tulangan_kiri' ? 'bg-lime-600 scale-125 ring-4 ring-lime-300' : 'bg-blue-950 hover:scale-110 ring-2 ring-white'" class="absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full text-white text-[11px] font-bold flex items-center justify-center shadow transition cursor-pointer">5</button>
+                <button type="button" @click.stop="activePoint = 'dagingan_samping'" style="left: 27.5%; top: 56%;" :class="activePoint === 'dagingan_samping' ? 'bg-lime-600 scale-125 ring-4 ring-lime-300' : 'bg-blue-950 hover:scale-110 ring-2 ring-white'" class="absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full text-white text-[11px] font-bold flex items-center justify-center shadow transition cursor-pointer">6</button>
+                <button type="button" @click.stop="activePoint = 'tulangan_kanan'" style="left: 65.5%; top: 57%;" :class="activePoint === 'tulangan_kanan' ? 'bg-lime-600 scale-125 ring-4 ring-lime-300' : 'bg-blue-950 hover:scale-110 ring-2 ring-white'" class="absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full text-white text-[11px] font-bold flex items-center justify-center shadow transition cursor-pointer">7</button>
+                <button type="button" @click.stop="activePoint = 'kulitan_bawah'" style="left: 53%; top: 77%;" :class="activePoint === 'kulitan_bawah' ? 'bg-lime-600 scale-125 ring-4 ring-lime-300' : 'bg-blue-950 hover:scale-110 ring-2 ring-white'" class="absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full text-white text-[11px] font-bold flex items-center justify-center shadow transition cursor-pointer">8</button>
+            </div>
+        </div>
+
+        <!-- Panel Penjelasan -->
+        <div class="lg:col-span-5 bg-indigo-200/20 p-8 rounded-3xl flex flex-col justify-between border border-indigo-100">
+            <div class="space-y-4">
+                <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded bg-blue-950 text-white inline-block" x-text="current.kode"></span>
+                <h3 class="text-3xl font-serif text-indigo-950" x-text="current.nama"></h3>
+                <div class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-lime-600 text-white" x-text="current.karakter"></div>
+                <p class="text-slate-700 leading-relaxed text-base" x-text="current.deskripsi"></p>
+            </div>
+            <div class="pt-6 border-t border-indigo-200/50 flex justify-end">
+                <a href="#cekHarga" class="px-6 py-3 text-xs font-bold uppercase tracking-wider rounded-sm bg-lime-600 text-white hover:bg-lime-700 transition">Cek Harga Kasur</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 6: PILIHAN PRODUK KASUR -->
+<section id="pilihan-kasur" class="py-24 bg-blue-950 text-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+        <div class="text-center mb-16">
+            <div class="w-10 h-0.5 bg-lime-400 mx-auto mb-4"></div>
+            <span class="text-lime-300 text-sm font-bold uppercase tracking-[7px] block mb-2">Katalog Produk</span>
+            <h2 class="font-serif text-4xl sm:text-5xl text-white">Pilihan Kasur Alibata Foam</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Classic Bed -->
+            <div class="bg-white text-slate-800 rounded-3xl overflow-hidden shadow-xl flex flex-col justify-between border border-slate-200">
+                <div>
+                    <img src="../img/kasur classic.jpg" alt="Classic Bed" class="w-full h-56 object-cover">
+                    <div class="p-8 text-center space-y-2">
+                        <span class="text-xs font-bold uppercase tracking-widest text-lime-600">Kasur Palembang</span>
+                        <h3 class="font-serif text-3xl text-indigo-950">Classic Bed</h3>
+                        <p class="text-xs text-slate-500">Mulai dari</p>
+                        <p class="text-3xl font-extrabold text-blue-950">Rp 200.000</p>
+                    </div>
+                    <div class="px-8 pb-6 text-sm text-slate-600 space-y-2">
+                        <p>Praktis, ringan, dan nyaman untuk kamar anak, ruang santai, atau tambahan alas tidur harian.</p>
+                        <ul class="space-y-1 font-medium text-indigo-950 pt-2">
+                            <li>✓ 100% busa tanpa per</li>
+                            <li>✓ Garansi 100 hari</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="p-6 pt-0">
+                    <a href="#cekHarga" onclick="window.dispatchEvent(new CustomEvent('pilih-kasur', { detail: 'classic' }))" class="block w-full text-center py-4 bg-lime-600 hover:bg-lime-700 text-white font-bold text-xs uppercase tracking-wider rounded-sm transition">
+                        Pilih Classic Bed
+                    </a>
+                </div>
+            </div>
+
+            <!-- Family Bed -->
+            <div class="bg-white text-slate-800 rounded-3xl overflow-hidden shadow-xl flex flex-col justify-between border-2 border-lime-500 transform lg:-translate-y-4">
+                <div>
+                    <img src="../img/kasur keluarga.jpg" alt="Family Bed" class="w-full h-56 object-cover">
+                    <div class="p-8 text-center space-y-2 bg-lime-50/50">
+                        <span class="text-xs font-bold uppercase tracking-widest text-lime-700">Kasur Keluarga</span>
+                        <h3 class="font-serif text-3xl text-indigo-950">Family Bed</h3>
+                        <p class="text-xs text-slate-500">Mulai dari</p>
+                        <p class="text-3xl font-extrabold text-blue-950">Rp 350.000</p>
+                    </div>
+                    <div class="px-8 pb-6 text-sm text-slate-600 space-y-2">
+                        <p>Dirancang lebih luas dengan topangan busa yang seimbang untuk kenyamanan tidur bersama keluarga.</p>
+                        <ul class="space-y-1 font-medium text-indigo-950 pt-2">
+                            <li>✓ Area tidur lega</li>
+                            <li>✓ Garansi 100 hari</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="p-6 pt-0">
+                    <a href="#cekHarga" onclick="window.dispatchEvent(new CustomEvent('pilih-kasur', { detail: 'family' }))" class="block w-full text-center py-4 bg-lime-600 hover:bg-lime-700 text-white font-bold text-xs uppercase tracking-wider rounded-sm transition">
+                        Pilih Family Bed
+                    </a>
+                </div>
+            </div>
+
+            <!-- Flip Bed -->
+            <div class="bg-white text-slate-800 rounded-3xl overflow-hidden shadow-xl flex flex-col justify-between border border-slate-200">
+                <div>
+                    <img src="../img/kasur lipat.jpg" alt="Flip Bed" class="w-full h-56 object-cover">
+                    <div class="p-8 text-center space-y-2">
+                        <span class="text-xs font-bold uppercase tracking-widest text-lime-600">Kasur Lipat</span>
+                        <h3 class="font-serif text-3xl text-indigo-950">Flip Bed</h3>
+                        <p class="text-xs text-slate-500">Mulai dari</p>
+                        <p class="text-3xl font-extrabold text-blue-950">Rp 500.000</p>
+                    </div>
+                    <div class="px-8 pb-6 text-sm text-slate-600 space-y-2">
+                        <p>Kasur lipat fleksibel yang mudah dilipat dan disimpan saat tidak digunakan, ideal untuk ruang serbaguna.</p>
+                        <ul class="space-y-1 font-medium text-indigo-950 pt-2">
+                            <li>✓ Mudah dilipat & hemat ruang</li>
+                            <li>✓ Garansi 100 hari</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="p-6 pt-0">
+                    <a href="#cekHarga" onclick="window.dispatchEvent(new CustomEvent('pilih-kasur', { detail: 'flip' }))" class="block w-full text-center py-4 bg-lime-600 hover:bg-lime-700 text-white font-bold text-xs uppercase tracking-wider rounded-sm transition">
+                        Pilih Flip Bed
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- SECTION 7: TESTIMONI -->
+<section class="py-20 bg-slate-50 overflow-hidden scroll-mt-24" id="testimoni">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col items-start gap-4 mb-12">
+      <div class="w-10 h-0.5 bg-lime-600"></div>
+      <span class="text-indigo-900 text-sm font-bold font-['Poppins'] uppercase tracking-[7px]">REVIEWS</span>
+      <h2 class="text-indigo-950 text-4xl sm:text-5xl font-normal font-['Marcellus']">Apa Kata Mereka yang Telah Menggunakan Alibata</h2>
+    </div>
+
+    <!-- Container Slider Testimoni -->
+    <div class="relative" x-data="{ 
+      scrollLeft() { $refs.slider.scrollBy({ left: -400, behavior: 'smooth' }); },
+      scrollRight() { $refs.slider.scrollBy({ left: 400, behavior: 'smooth' }); }
+    }">
+      
+      <!-- Tombol Geser Kiri (Opsional untuk Desktop) -->
+      <button @click="scrollLeft()" class="hidden md:flex absolute -left-5 top-1/2 -translate-y-1/2 z-10 w-12 h-12 bg-white shadow-lg rounded-full items-center justify-center border border-lime-600 text-lime-600 hover:bg-lime-600 hover:text-white transition">
+        <svg class="w-6 h-6 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+      </button>
+
+      <!-- Daftar Kartu Testimoni (Bisa di-scroll horizontal) -->
+      <div x-ref="slider" class="flex gap-6 overflow-x-auto snap-x snap-mandatory pb-6 scrollbar-none">
+  
+        <!-- Testimoni 1 -->
+        <div class="min-w-[320px] sm:min-w-[400px] bg-indigo-200/20 p-8 rounded-tl-[50px] rounded-br-[50px] snap-start flex flex-col justify-between shadow-sm">
+          <div>
+            <span class="text-4xl font-serif text-indigo-950 block mb-4">“</span>
+            <div class="text-indigo-950 text-lg font-normal font-['Lato'] leading-7 mb-6">     
+              Beli buat anak kosan dan ternyata nyaman banget dipake tidur semalaman. Harganya ramah di kantong tapi kualitas busanya juara dibanding merk lain.
+            </div>
+          </div>
+          <div>
+            <div class="text-indigo-950 text-2xl font-normal font-['Marcellus']">Siti Aminah</div>
+            <div class="text-slate-500 text-xs font-bold font-['Lato'] uppercase tracking-[4px] mt-1">Depok, Jawa Barat</div>
+          </div>
+        </div>
+
+        <!-- Testimoni 2 -->
+        <div class="min-w-[320px] sm:min-w-[400px] bg-indigo-200/40 p-8 rounded-tl-[50px] rounded-br-[50px] snap-start flex flex-col justify-between shadow-sm">
+          <div>
+            <span class="text-4xl font-serif text-indigo-950 block mb-4">“</span>
+            <div class="text-indigo-950 text-lg font-normal font-['Lato'] leading-7 mb-6">
+              Anak saya sangat menyukai kasur barunya. Tidurnya lebih pulas dan tidak mudah terbangun. Kami sudah merekomendasikannya ke semua teman.
+            </div>
+          </div>
+          <div>
+            <div class="text-indigo-950 text-2xl font-normal font-['Marcellus']">Dimas Anggara</div>
+            <div class="text-slate-500 text-xs font-bold font-['Lato'] uppercase tracking-[4px] mt-1">Surabaya</div>
+          </div>
+        </div>
+
+        <!-- Testimoni 3 -->
+        <div class="min-w-[320px] sm:min-w-[400px] bg-indigo-200/20 p-8 rounded-tl-[50px] rounded-br-[50px] snap-start flex flex-col justify-between shadow-sm">
+          <div>
+            <span class="text-4xl font-serif text-indigo-950 block mb-4">“</span>
+            <div class="text-indigo-950 text-lg font-normal font-['Lato'] leading-7 mb-6">
+              Dulu pakai kasur per sering terasa menusuk atau amblas di bagian tengah. Pindah ke Alibata yang full busa rasanya jauh lebih nyaman, empuknya pas dan menopang punggung dengan merata.
+            </div>
+          </div>
+          <div>
+            <div class="text-indigo-950 text-2xl font-normal font-['Marcellus']">Hanif Adzka Ardhi</div>
+            <div class="text-slate-500 text-xs font-bold font-['Lato'] uppercase tracking-[4px] mt-1">Jakarta</div>
+          </div>
+        </div>
+
+        <!-- Testimoni 4 -->                                                                                                                                    
+        <div class="min-w-[320px] sm:min-w-[400px] bg-indigo-200/40 p-8 rounded-tl-[50px] rounded-br-[50px] snap-start flex flex-col justify-between shadow-sm">
+          <div>  
+            <span class="text-4xl font-serif text-indigo-950 block mb-4">“</span>                                                                                                                                               
+            <div class="text-indigo-950 text-lg font-normal font-['Lato'] leading-7 mb-6">                                                                      
+              Tamu-tamu asing maupun lokal sering memuji kenyamanan tempat tidur di villa kami. Penopang tubuhnya sangat ergonomis, membuat badan segar kembali saat bangun pagi.          
+            </div>                                                                                                                                              
+          </div>                                                                                                                                                
+          <div>                                                                                                                                                 
+            <div class="text-indigo-950 text-2xl font-normal font-['Marcellus']">Reza Pahlevi</div>                                                          
+            <div class="text-slate-500 text-xs font-bold font-['Lato'] uppercase tracking-[4px] mt-1">(Operational Manager, Villa & Resort, Bali)</div>                                             
+          </div>                                                                                                                                                
+        </div>                                                                                                                                                  
+
+        <!-- Testimoni 5 -->                                                                                                                                    
+        <div class="min-w-[320px] sm:min-w-[400px] bg-indigo-200/20 p-8 rounded-tl-[50px] rounded-br-[50px] snap-start flex flex-col justify-between shadow-sm">
+          <div> 
+            <span class="text-4xl font-serif text-indigo-950 block mb-4">“</span>                                                                                                                                                
+            <div class="text-indigo-950 text-lg font-normal font-['Lato'] leading-7 mb-6">                                                                      
+              Kami memesan kasur dalam jumlah besar untuk asrama santri. Kualitas busanya padat tanpa per sehingga aman, nyaman, dan sangat ideal untuk merapikan kamar tidur di lingkungan pesantren.          
+            </div>                                                                                                                                              
+          </div>                                                                                                                                                
+          <div>                                                                                                                                                 
+            <div class="text-indigo-950 text-2xl font-normal font-['Marcellus']">K.H. M. Luqman Hakim</div>                                                          
+            <div class="text-slate-500 text-xs font-bold font-['Lato'] uppercase tracking-[4px] mt-1">(Pengasuh Pondok Pesantren Darussalam, Sukabumi)</div>                                             
+          </div>                                                                                                                                                
+        </div>                                                                                                                                                  
+
+      </div>
+
+      <!-- Tombol Geser Kanan (Opsional untuk Desktop) -->
+      <button @click="scrollRight()" class="hidden md:flex absolute -right-5 top-1/2 -translate-y-1/2 z-10 w-12 h-12 bg-white shadow-lg rounded-full items-center justify-center border border-lime-600 text-lime-600 hover:bg-lime-600 hover:text-white transition">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+      </button>
+
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 8: CEK HARGA & KALKULATOR -->
+<section id="cekHarga" x-data="kalkulatorApp()"
+class="py-24 max-w-4xl mx-auto px-6">
+    <div class="text-center mb-12">
+        <div class="w-10 h-0.5 bg-lime-600 mx-auto mb-4"></div>
+        <span class="text-indigo-900 text-sm font-bold uppercase tracking-[7px] block mb-2">Kalkulator Harga</span>
+        <h2 class="font-serif text-4xl sm:text-5xl text-indigo-950">Cek Harga Kasur Alibata</h2>
+    </div>
+
+    <div class="bg-indigo-200/30 rounded-3xl border border-indigo-100 p-6 sm:p-10 space-y-8 shadow-sm">
+        <!-- 1. Pilih Jenis Kasur -->
+        <div class="space-y-3">
+            <h3 class="font-serif text-2xl text-indigo-950">Pilih Jenis Kasur</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <button type="button" @click="selectJenis('classic')" :class="jenisKasur === 'classic' ? 'border-lime-600 bg-white ring-2 ring-lime-500/25' : 'border-slate-200 bg-white/70 hover:border-slate-300'" class="p-5 rounded-2xl border-2 text-left transition cursor-pointer flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-indigo-950">Classic Bed</span>
+                            <span :class="jenisKasur === 'classic' ? 'bg-lime-600 border-lime-600' : 'border-slate-400'" class="w-4 h-4 rounded-full border-2 inline-block"></span>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-1">Kasur Palembang</p>
+                    </div>
+                    <p class="text-sm font-bold text-lime-700 mt-4">Mulai Rp 200.000</p>
+                </button>
+                <button type="button" @click="selectJenis('family')" :class="jenisKasur === 'family' ? 'border-lime-600 bg-white ring-2 ring-lime-500/25' : 'border-slate-200 bg-white/70 hover:border-slate-300'" class="p-5 rounded-2xl border-2 text-left transition cursor-pointer flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-indigo-950">Family Bed</span>
+                            <span :class="jenisKasur === 'family' ? 'bg-lime-600 border-lime-600' : 'border-slate-400'" class="w-4 h-4 rounded-full border-2 inline-block"></span>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-1">Kasur Keluarga</p>
+                    </div>
+                    <p class="text-sm font-bold text-lime-700 mt-4">Mulai Rp 350.000</p>
+                </button>
+                <button type="button" @click="selectJenis('flip')" :class="jenisKasur === 'flip' ? 'border-lime-600 bg-white ring-2 ring-lime-500/25' : 'border-slate-200 bg-white/70 hover:border-slate-300'" class="p-5 rounded-2xl border-2 text-left transition cursor-pointer flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-indigo-950">Flip Bed</span>
+                            <span :class="jenisKasur === 'flip' ? 'bg-lime-600 border-lime-600' : 'border-slate-400'" class="w-4 h-4 rounded-full border-2 inline-block"></span>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-1">Kasur Lipat</p>
+                    </div>
+                    <p class="text-sm font-bold text-lime-700 mt-4">Mulai Rp 500.000</p>
+                </button>
+            </div>
+        </div>
+
+        <!-- 2. Tambah Bantal -->
+        <div class="p-5 rounded-2xl border border-slate-200 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <label class="flex items-center gap-4 cursor-pointer select-none">
+                <input type="checkbox" x-model="tambahBantal" class="w-6 h-6 rounded border-slate-300 accent-lime-600 cursor-pointer">
+                <div>
+                    <p class="font-bold text-indigo-950">Tambah Bantal</p>
+                    <p class="text-xs text-slate-500">Rp 45.000 per bantal</p>
+                </div>
+            </label>
+            <div class="flex items-center gap-3">
+                <label for="jumlahBantal" class="font-bold text-sm text-indigo-950">Jumlah:</label>
+                <input id="jumlahBantal" type="number" min="1" max="20" :disabled="!tambahBantal" x-model.number="jumlahBantal" :class="tambahBantal ? 'bg-white border-slate-300 text-indigo-950' : 'bg-slate-100 border-slate-200 text-slate-400 cursor-not-allowed'" class="w-20 h-10 px-3 rounded-xl border text-center font-semibold focus:outline-none focus:border-lime-600 transition">
+            </div>
+        </div>
+
+        <!-- 3. Ukuran Kasur -->
+        <div class="space-y-4">
+            <div>
+                <h3 class="font-serif text-2xl text-indigo-950">Ukuran Kasur</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                    Batas minimal ukuran untuk seri <strong x-text="activeMeta.nama"></strong>: <strong x-text="activeMeta.minSizeName"></strong> (<span x-text="activeMeta.minLebar + ' × ' + activeMeta.minPanjang + ' cm'"></span>)
+                </p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                <template x-for="item in sizeCatalog" :key="item.key">
+                    <button type="button" :disabled="isSizeDisabled(item.key)" @click="selectSize(item.key)" :class="isSizeDisabled(item.key) ? 'bg-slate-200 border-slate-300 text-slate-400 cursor-not-allowed opacity-60' : (ukuran === item.key ? 'bg-lime-600 border-lime-600 text-white shadow' : 'bg-white border-slate-200 text-indigo-950 hover:border-lime-400 cursor-pointer')" class="h-20 px-2 rounded-2xl border-2 flex flex-col items-center justify-center text-center transition">
+                        <span class="font-bold text-sm" x-text="item.nama"></span>
+                        <span class="text-[11px] mt-0.5 opacity-90" x-text="item.dimensi"></span>
+                        <span x-show="isSizeDisabled(item.key)" class="text-[9px] mt-0.5 font-medium">Tidak tersedia</span>
+                    </button>
+                </template>
+                <button type="button" @click="selectCustom()" :class="ukuran === 'custom' ? 'bg-lime-600 border-lime-600 text-white shadow' : 'bg-white border-slate-200 text-indigo-950 hover:border-lime-400'" class="col-span-2 sm:col-span-1 h-20 px-2 rounded-2xl border-2 flex flex-col items-center justify-center text-center transition cursor-pointer">
+                    <span class="font-bold text-sm">Custom</span>
+                    <span class="text-[11px] mt-0.5 opacity-90">Atur Ukuran</span>
+                </button>
+            </div>
+
+            <!-- Custom Input -->
+            <div x-show="ukuran === 'custom'" x-cloak class="p-5 rounded-2xl bg-white border border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label for="customLebar" class="block text-xs font-bold text-indigo-950 mb-1">Lebar Kasur (cm) — Min. <span x-text="activeMeta.minLebar"></span> cm</label>
+                    <input id="customLebar" type="number" :min="activeMeta.minLebar" x-model.number="customLebar" @change="enforceMinCustom()" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-semibold focus:border-lime-600 focus:outline-none">
+                </div>
+                <div>
+                    <label for="customPanjang" class="block text-xs font-bold text-indigo-950 mb-1">Panjang Kasur (cm) — Min. <span x-text="activeMeta.minPanjang"></span> cm</label>
+                    <input id="customPanjang" type="number" :min="activeMeta.minPanjang" x-model.number="customPanjang" @change="enforceMinCustom()" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-semibold focus:border-lime-600 focus:outline-none">
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Estimasi Harga Total -->
+        <div class="p-6 rounded-2xl bg-blue-950 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-6 shadow-lg">
+            <div>
+                <p class="text-xs uppercase tracking-widest text-lime-300 font-bold">Estimasi Total Harga</p>
+                <p class="text-3xl sm:text-4xl font-extrabold mt-1 tracking-tight" x-text="formatRupiah(totalHarga)"></p>
+                <p class="text-xs text-indigo-200 mt-2">* Harga belum termasuk pajak dan ongkir</p>
+            </div>
+            <a href=https://wa.me/6287788166316?text class="px-8 py-4 rounded-sm bg-lime-600 hover:bg-lime-700 text-white font-bold text-xs uppercase tracking-wider transition text-center shrink-0">
+                Pesan Sekarang
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 9: FOOTER & CONTACT -->
+<footer id="contact" class="bg-blue-950 text-white rounded-tl-[120px] lg:rounded-tl-[200px] mt-24 pt-20 pb-10">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12 pb-16 border-b border-indigo-900">
+            <div>
+                <a href="#beranda" class="text-4xl font-bold tracking-wider font-serif">
+                    <span class="text-white">ALIBATA</span><span class="text-green-500">FOAM</span>
+                </a>
+                <p class="text-sm text-indigo-200 mt-4 leading-6">
+                    Produksi kasur busa sejak 2022 di Parung, Bogor, Jawa Barat, Indonesia. Hubungi kontak kami untuk pemesanan ukuran standar maupun custom.
+                </p>
+            </div>
+            <div>
+                <h3 class="font-serif text-2xl mb-4">Informasi Kontak</h3>
+                <div class="w-16 h-0.5 bg-lime-500 mb-6"></div>
+                <div class="text-sm text-indigo-200 space-y-2">
+                    <p><strong>WhatsApp:</strong> +62 877-8816-6316</p>
+                    <p><strong>Email:</strong> halo@alibatafoam.id</p>
+                    <p><strong>Lokasi:</strong> Parung, Kab. Bogor, Jawa Barat</p>
+                </div>
+            </div>
+            <div>
+                <h3 class="font-serif text-2xl mb-6">Pemesanan Langsung</h3>
+                <a href="https://wa.me/6287788166316" target="_blank" class="inline-block bg-lime-600 hover:bg-lime-700 text-white text-xs font-bold font-lato uppercase tracking-wider px-8 py-4 rounded-sm transition">
+                    WhatsApp Pesan Kasur
+                </a>
+            </div>
+        </div>
+
+        <div class="pt-8 text-sm font-lato text-gray-400 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>© 2026 Alibata Foam — Parung, Bogor, Jawa Barat, Indonesia. All Rights Reserved.</p>
+            <ul class="flex gap-6">
+                <li><a href="#beranda" class="hover:text-lime-400 transition">Beranda</a></li>
+                <li><a href="#tentang" class="hover:text-lime-400 transition">Tentang</a></li>
+                <li><a href="#pilihan-kasur" class="hover:text-lime-400 transition">Katalog</a></li>
+                <li><a href="#cekHarga" class="hover:text-lime-400 transition">Cek Harga</a></li>
+            </ul>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
